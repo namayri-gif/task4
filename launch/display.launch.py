@@ -1,41 +1,34 @@
 from launch import LaunchDescription
 from launch_ros.actions import Node
-from launch.substitutions import Command
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
 from launch_ros.substitutions import FindPackageShare
-from launch.substitutions import PathJoinSubstitution
-
+import os
 
 def generate_launch_description():
-    pkg_share = FindPackageShare('my_robot_description')
-    urdf_file = PathJoinSubstitution([
-        pkg_share,
-        'urdf',
-        'my_robot.urdf'
-    ])
-    robot_description = {
-        'robot_description': Command(['cat ', urdf_file])
-    }
-    return LaunchDescription([
+    pkg_share = FindPackageShare(package='my_robot_description').find('my_robot_description')
+    urdf_path = os.path.join(pkg_share, 'urdf', 'robot.urdf')
 
-        Node(
-            package='robot_state_publisher',
-            executable='robot_state_publisher',
-            name='robot_state_publisher',
-            parameters=[robot_description],
-            output='screen'
-        ),
+    return LaunchDescription([
 
         Node(
             package='joint_state_publisher_gui',
             executable='joint_state_publisher_gui',
             name='joint_state_publisher_gui',
-            output='screen'
+        ),
+
+        Node(
+            package='robot_state_publisher',
+            executable='robot_state_publisher',
+            name='robot_state_publisher',
+            parameters=[{'robot_description': open(urdf_path).read()}]
         ),
 
         Node(
             package='rviz2',
             executable='rviz2',
             name='rviz2',
-            output='screen'
+            output='screen',
         )
     ])
+
