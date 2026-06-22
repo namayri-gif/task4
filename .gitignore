@@ -6,8 +6,9 @@ log/
 # Core dumps
 core.*
 
-# Dependencies
-node_modules/
+# Python
+*.pyc
+__pycache__/
 .venv/
 venv/
 
