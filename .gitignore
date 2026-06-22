@@ -1,0 +1,23 @@
+# Build artifacts
+build/
+install/
+log/
+
+# Core dumps
+core.*
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
